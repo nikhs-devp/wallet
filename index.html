@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activate Deal - Wallet System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 500px;
+            width: 100%;
+            margin: 20px auto;
+            padding: 40px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .wallet-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 15px;
+            padding: 25px;
+            color: white;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+
+        .wallet-label {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-bottom: 5px;
+        }
+
+        .wallet-balance {
+            font-size: 42px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .wallet-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .deal-info {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+
+        .deal-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #e5e7eb;
+        }
+
+        .deal-image {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .deal-title {
+            flex: 1;
+        }
+
+        .deal-name {
+            font-weight: 600;
+            font-size: 18px;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .deal-desc {
+            font-size: 13px;
+            color: #666;
+        }
+
+        .deal-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            color: #555;
+        }
+
+        .deal-row:last-child {
+            margin-bottom: 0;
+            padding-top: 15px;
+            border-top: 2px solid #ddd;
+            font-weight: bold;
+            font-size: 18px;
+            color: #333;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 18px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.5);
+        }
+
+        .btn-secondary {
+            background: #f59e0b;
+            color: white;
+            margin-top: 15px;
+            box-shadow: 0 4px 15px rgba(245, 158, 11, 0.3);
+        }
+
+        .btn-secondary:hover:not(:disabled) {
+            background: #d97706;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+            margin-top: 15px;
+        }
+
+        .btn-outline:hover {
+            background: #f0f4ff;
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        .warning-box {
+            background: #fef3c7;
+            border-left: 4px solid #f59e0b;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .warning-box p {
+            color: #92400e;
+            margin: 0;
+            flex: 1;
+        }
+
+        .success-box {
+            background: #d1fae5;
+            border-left: 4px solid #10b981;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .success-box p {
+            color: #065f46;
+            margin: 0;
+        }
+
+        .loader {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .status-container {
+            text-align: center;
+            padding: 40px 0;
+        }
+
+        .status-icon {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 25px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .checking {
+            background: #fef3c7;
+        }
+
+        .success-icon {
+            background: #d1fae5;
+            animation: scaleIn 0.6s ease-out;
+        }
+
+        @keyframes scaleIn {
+            0% {
+                transform: scale(0);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1.1);
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .checkmark {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            stroke: #10b981;
+            stroke-width: 3;
+            stroke-miterlimit: 10;
+            fill: none;
+        }
+
+        .checkmark-circle {
+            stroke-dasharray: 166;
+            stroke-dashoffset: 166;
+            animation: stroke 0.6s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+        }
+
+        .checkmark-check {
+            stroke-dasharray: 48;
+            stroke-dashoffset: 48;
+            animation: stroke 0.3s cubic-bezier(0.65, 0, 0.45, 1) 0.8s forwards;
+        }
+
+        @keyframes stroke {
+            100% {
+                stroke-dashoffset: 0;
+            }
+        }
+
+        .status-text {
+            font-size: 22px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .status-subtext {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: #e5e7eb;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 20px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            width: 0%;
+            animation: progress 30s linear forwards;
+        }
+
+        @keyframes progress {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+
+        .demo-controls {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: white;
+            padding: 15px 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            font-size: 13px;
+            z-index: 1000;
+        }
+
+        .demo-controls button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            margin-top: 8px;
+            width: 100%;
+        }
+
+        .demo-controls button:hover {
+            background: #5568d3;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .badge-success {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .badge-pending {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .transaction-list {
+            margin-top: 20px;
+        }
+
+        .transaction-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .transaction-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .txn-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .txn-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .txn-icon.credit {
+            background: #d1fae5;
+        }
+
+        .txn-icon.debit {
+            background: #fee2e2;
+        }
+
+        .txn-info h4 {
+            font-size: 14px;
+            margin-bottom: 4px;
+            color: #333;
+        }
+
+        .txn-info p {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .txn-amount {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .txn-amount.credit {
+            color: #10b981;
+        }
+
+        .txn-amount.debit {
+            color: #ef4444;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Deal Activation Page -->
+        <div id="dealPage">
+            <h1>Activate Deal</h1>
+            <p class="subtitle">Complete your purchase</p>
+
+            <div class="wallet-card">
+                <div class="wallet-label">💳 Wallet Balance</div>
+                <div class="wallet-balance">
+                    <span id="walletBalance">€0.00</span>
+                </div>
+            </div>
+
+            <div class="deal-info">
+                <div class="deal-header">
+                    <div class="deal-image">⭐</div>
+                    <div class="deal-title">
+                        <div class="deal-name">Premium Subscription</div>
+                        <div class="deal-desc">1 Year Access • All Features</div>
+                    </div>
+                </div>
+                
+                <div class="deal-row">
+                    <span>Deal Price</span>
+                    <span>€8.99</span>
+                </div>
+                <div class="deal-row">
+                    <span>Discount</span>
+                    <span style="color: #10b981;">-€20.00 (69% OFF)</span>
+                </div>
+                <div class="deal-row">
+                    <span>Total Amount</span>
+                    <span>€8.99</span>
+                </div>
+            </div>
+
+            <div id="lowBalanceWarning" class="warning-box hidden">
+                <span style="font-size: 20px;">⚠️</span>
+                <p><strong>Insufficient Balance!</strong><br>You need at least €10.00 in your wallet. Please add money to continue.</p>
+            </div>
+
+            <button id="deductBtn" class="btn btn-primary" onclick="deductFromWallet()">
+                <span>💎 Activate Deal Now</span>
+                <span>→</span>
+            </button>
+
+            <button id="addMoneyBtn" class="btn btn-secondary hidden" onclick="redirectToCheckout()">
+                <span>➕ Add Money to Wallet</span>
+            </button>
+
+            <div class="transaction-list" id="transactionHistory" style="margin-top: 30px;">
+                <h3 style="margin-bottom: 15px; font-size: 16px; color: #333;">Recent Transactions</h3>
+                <!-- Transactions will be populated here -->
+            </div>
+        </div>
+
+        <!-- Checkout Page -->
+        <div id="checkoutPage" class="hidden">
+            <h1>💰 Add Money</h1>
+            <p class="subtitle">Top up your wallet securely</p>
+
+            <div class="wallet-card" style="margin-bottom: 20px;">
+                <div class="wallet-label">Current Balance</div>
+                <div class="wallet-balance">
+                    <span id="checkoutBalance">€0.00</span>
+                </div>
+            </div>
+
+            <div class="deal-info">
+                <div class="deal-row">
+                    <span>Amount to Add</span>
+                    <span style="color: #10b981; font-weight: 600;">+€10.00</span>
+                </div>
+                <div class="deal-row">
+                    <span>Processing Fee</span>
+                    <span>€0.00</span>
+                </div>
+                <div class="deal-row">
+                    <span>New Balance</span>
+                    <span id="newBalance">€10.00</span>
+                </div>
+            </div>
+
+            <button class="btn btn-primary" onclick="processPayment(event)">
+                <span>💳 Pay €10.00</span>
+            </button>
+            <button class="btn btn-outline" onclick="goBack()">
+                ← Back to Deal
+            </button>
+        </div>
+
+        <!-- Verification/Redirect Page -->
+        <div id="verificationPage" class="hidden">
+            <h1>🔄 Verifying Transaction</h1>
+            <p class="subtitle">Please wait, do not close this window</p>
+            
+            <div class="status-container">
+                <div id="checkingStatus">
+                    <div class="status-icon checking pulse">
+                        <div class="loader"></div>
+                    </div>
+                    <div class="status-text">Checking Transaction Status</div>
+                    <div class="status-subtext">
+                        Verifying your payment with the bank...<br>
+                        This usually takes 10-30 seconds
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill"></div>
+                    </div>
+                    <div style="margin-top: 15px;">
+                        <span class="badge badge-pending">
+                            <span>⏱</span>
+                            <span>Checking every 10 seconds</span>
+                        </span>
+                    </div>
+                </div>
+
+                <div id="successStatus" class="hidden">
+                    <div class="status-icon success-icon">
+                        <svg class="checkmark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52">
+                            <circle class="checkmark-circle" cx="26" cy="26" r="25" fill="none"/>
+                            <path class="checkmark-check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+                        </svg>
+                    </div>
+                    <div class="status-text">✅ Transaction Successful!</div>
+                    <div class="status-subtext">
+                        Payment verified and stored in database<br>
+                        Redirecting you to your deal...
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Deal Active Page -->
+        <div id="dealActivePage" class="hidden">
+            <h1>🎉 Deal Activated!</h1>
+            <p class="subtitle">Your premium subscription is now active</p>
+
+            <div class="success-box">
+                <p>✨ <strong>Congratulations!</strong> You now have full access to all premium features.</p>
+            </div>
+
+            <div class="wallet-card">
+                <div class="wallet-label">Updated Wallet Balance</div>
+                <div class="wallet-balance">
+                    <span id="finalBalance">€0.00</span>
+                </div>
+            </div>
+
+            <div class="deal-info">
+                <div class="deal-header">
+                    <div class="deal-image">⭐</div>
+                    <div class="deal-title">
+                        <div class="deal-name">Premium Subscription</div>
+                        <div class="deal-desc">
+                            <span class="badge badge-success">
+                                <span>✓</span>
+                                <span>Active</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="deal-row">
+                    <span>Status</span>
+                    <span style="color: #10b981; font-weight: bold;">✓ Active</span>
+                </div>
+                <div class="deal-row">
+                    <span>Amount Paid</span>
+                    <span>€8.99</span>
+                </div>
+                <div class="deal-row">
+                    <span>Transaction ID</span>
+                    <span id="txnId" style="font-size: 12px; color: #666;">-</span>
+                </div>
+                <div class="deal-row">
+                    <span>Activated On</span>
+                    <span id="activatedDate" style="font-size: 13px;">-</span>
+                </div>
+            </div>
+
+            <button class="btn btn-primary" onclick="viewDashboard()">
+                📊 Go to Dashboard
+            </button>
+            <button class="btn btn-outline" onclick="resetDemo()">
+                🔄 Try Another Transaction
+            </button>
+        </div>
+    </div>
+
+    <!-- Demo Controls -->
+    <div class="demo-controls">
+        <div style="font-weight: 600; margin-bottom: 8px;">🎮 Demo Controls</div>
+        <div style="color: #666; margin-bottom: 5px;">Balance: <span id="demoBalance">€5.50</span></div>
+        <button onclick="setBalance(5.50)">Low Balance (€5.50)</button>
+        <button onclick="setBalance(15.50)">High Balance (€15.50)</button>
+        <button onclick="resetDemo()">Reset Demo</button>
+    </div>
+
+    <script>
+        const DEAL_AMOUNT = 8.99;
+        const MIN_BALANCE = 10.00;
+        const ADD_AMOUNT = 10.00;
+        
+        let currentTransactionId = null;
+        let statusCheckInterval = null;
+        let checkCount = 0;
+        let transactions = [];
+
+        // Sample transaction data
+        const sampleTransactions = [
+            { id: 'TXN1695847321', type: 'credit', amount: 20.00, desc: 'Wallet Top-up', date: '2025-09-28' },
+            { id: 'TXN1695847322', type: 'debit', amount: 8.99, desc: 'Premium Deal Purchase', date: '2025-09-27' }
+        ];
+
+        // Initialize with sample data
+        function initializeSampleData() {
+            if (!sessionStorage.getItem('initialized')) {
+                sessionStorage.setItem('walletBalance', '5.50');
+                sessionStorage.setItem('transactions', JSON.stringify(sampleTransactions));
+                sessionStorage.setItem('initialized', 'true');
+            }
+            
+            const savedTransactions = sessionStorage.getItem('transactions');
+            if (savedTransactions) {
+                transactions = JSON.parse(savedTransactions);
+            }
+        }
+
+        // Mock API - Replace with actual API calls
+        const API = {
+            getWalletBalance: async () => {
+                return new Promise(resolve => {
+                    setTimeout(() => {
+                        const balance = parseFloat(sessionStorage.getItem('walletBalance') || '5.50');
+                        resolve(balance);
+                    }, 500);
+                });
+            },
+
+            deductFromWallet: async (amount) => {
+                return new Promise(resolve => {
+                    setTimeout(() => {
+                        const txnId = 'TXN' + Date.now();
+                        const currentBalance = parseFloat(sessionStorage.getItem('walletBalance'));
+                        const newBalance = currentBalance - amount;
+                        sessionStorage.setItem('walletBalance', newBalance.toString());
+                        sessionStorage.setItem('currentTxn', txnId);
+                        
+                        // Add transaction to history
+                        addTransaction({
+                            id: txnId,
+                            type: 'debit',
+                            amount: amount,
+                            desc: 'Premium Deal Purchase',
+                            date: new Date().toISOString().split('T')[0]
+                        });
+                        
+                        resolve({ success: true, transactionId: txnId });
+                    }, 1000);
+                });
+            },
+
+            processPayment: async (amount) => {
+                return new Promise(resolve => {
+                    setTimeout(() => {
+                        const currentBalance = parseFloat(sessionStorage.getItem('walletBalance') || '5.50');
+                        const newBalance = currentBalance + amount;
+                        sessionStorage.setItem('walletBalance', newBalance.toString());
+                        
+                        const txnId = 'TXN' + Date.now();
+                        sessionStorage.setItem('currentTxn', txnId);
+                        
+                        // Add transaction to history
+                        addTransaction({
+                            id: txnId,
+                            type: 'credit',
+                            amount: amount,
+                            desc: 'Wallet Top-up',
+                            date: new Date().toISOString().split('T')[0]
+                        });
+                        
+                        resolve({ success: true, transactionId: txnId });
+                    }, 1500);
+                });
+            },
+
+            checkTransactionStatus: async (txnId) => {
+                return new Promise(resolve => {
+                    setTimeout(() => {
+                        checkCount++;
+                        
+                        // Simulate success after 3 checks (30 seconds)
+                        if (checkCount >= 3) {
+                            resolve({ status: 'success', stored: true });
+                        } else {
+                            resolve({ status: 'pending', stored: false });
+                        }
+                    }, 500);
+                });
+            }
+        };
+
+        // Add transaction to history
+        function addTransaction(txn) {
+            transactions.unshift(txn);
+            if (transactions.length > 5) {
+                transactions = transactions.slice(0, 5);
+            }
+            sessionStorage.setItem('transactions', JSON.stringify(transactions));
+            displayTransactions();
+        }
+
+        // Display transactions
+        function displayTransactions() {
+            const container = document.getElementById('transactionHistory');
+            if (transactions.length === 0) {
+                container.innerHTML = '<h3 style="margin-bottom: 15px; font-size: 16px; color: #333;">Recent Transactions</h3><p style="color: #666; font-size: 14px;">No transactions yet</p>';
+                return;
+            }
+
+            let html = '<h3 style="margin-bottom: 15px; font-size: 16px; color: #333;">Recent Transactions</h3>';
+            
+            transactions.forEach(txn => {
+                const icon = txn.type === 'credit' ? '💰' : '💎';
+                const sign = txn.type === 'credit' ? '+' : '-';
+                
+                html += `
+                    <div class="transaction-item">
+                        <div class="txn-left">
+                            <div class="txn-icon ${txn.type}">${icon}</div>
+                            <div class="txn-info">
+                                <h4>${txn.desc}</h4>
+                                <p>${txn.date} • ${txn.id}</p>
+                            </div>
+                        </div>
+                        <div class="txn-amount ${txn.type}">${sign}€${txn.amount.toFixed(2)}</div>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+        }
+
+        // Initialize page
+        async function initializePage() {
+            initializeSampleData();
+            const balance = await API.getWalletBalance();
+            updateWalletDisplay(balance);
+            checkBalance(balance);
+            displayTransactions();
+        }
+
+        function updateWalletDisplay(balance) {
+            document.getElementById('walletBalance').textContent = `€${balance.toFixed(2)}`;
+            document.getElementById('checkoutBalance').textContent = `€${balance.toFixed(2)}`;
+            document.getElementById('demoBalance').textContent = `€${balance.toFixed(2)}`;
+            
+            const newBal = balance + ADD_AMOUNT;
+            document.getElementById('newBalance').textContent = `€${newBal.toFixed(2)}`;
+        }
+
+        function checkBalance(balance) {
+            const deductBtn = document.getElementById('deductBtn');
+            const addMoneyBtn = document.getElementById('addMoneyBtn');
+            const warning = document.getElementById('lowBalanceWarning');
+
+            if (balance < MIN_BALANCE) {
+                deductBtn.classList.add('hidden');
+                addMoneyBtn.classList.remove('hidden');
+                warning.classList.remove('hidden');
+            } else {
+                deductBtn.classList.remove('hidden');
+                addMoneyBtn.classList.add('hidden');
+                warning.classList.add('hidden');
+            }
+        }
+
+        async function deductFromWallet() {
+            const btn = document.getElementById('deductBtn');
+            btn.disabled = true;
+            btn.innerHTML = '<div class="loader"></div><span>Processing...</span>';
+
+            try {
+                const result = await API.deductFromWallet(DEAL_AMOUNT);
+                if (result.success) {
+                    currentTransactionId = result.transactionId;
+                    showPage('verificationPage');
+                    startStatusCheck();
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                btn.disabled = false;
+                btn.innerHTML = '<span>💎 Activate Deal Now</span><span>→</span>';
+            }
+        }
+
+        function redirectToCheckout() {
+            showPage('checkoutPage');
+        }
+
+        async function processPayment(event) {
+            const btn = event.target;
+            btn.disabled = true;
+            btn.innerHTML = '<div class="loader"></div><span>Processing...</span>';
+
+            try {
+                const result = await API.processPayment(ADD_AMOUNT);
+                if (result.success) {
+                    currentTransactionId = result.transactionId;
+                    showPage('verificationPage');
+                    startStatusCheck();
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                btn.disabled = false;
+                btn.innerHTML = '<span>💳 Pay €10.00</span>';
+            }
+        }
+
+        function startStatusCheck() {
+            checkCount = 0;
+            statusCheckInterval = setInterval(checkStatus, 10000); // Check every 10 seconds
+            checkStatus(); // Initial check
+        }
+
+        async function checkStatus() {
+            try {
+                const result = await API.checkTransactionStatus(currentTransactionId);
+                
+                if (result.status === 'success' && result.stored) {
+                    clearInterval(statusCheckInterval);
+                    showSuccess();
+                    
+                    setTimeout(async () => {
+                        document.getElementById('txnId').textContent = currentTransactionId;
+                        document.getElementById('activatedDate').textContent = new Date().toLocaleString();
+                        
+                        const balance = await API.getWalletBalance();
+                        document.getElementById('finalBalance').textContent = `€${balance.toFixed(2)}`;
+                        
+                        showPage('dealActivePage');
+                    }, 3000);
+                }
+            } catch (error) {
+                console.error('Error checking status:', error);
+            }
+        }
+
+        function showSuccess() {
+            document.getElementById('checkingStatus').classList.add('hidden');
+            document.getElementById('successStatus').classList.remove('hidden');
+        }
+
+        function showPage(pageId) {
+            const pages = ['dealPage', 'checkoutPage', 'verificationPage', 'dealActivePage'];
+            pages.forEach(page => {
+                document.getElementById(page).classList.add('hidden');
+            });
+            document.getElementById(pageId).classList.remove('hidden');
+        }
+
+        function goBack() {
+            showPage('dealPage');
+            initializePage();
+        }
+
+        function viewDashboard() {
+            alert('🎉 Welcome to your Premium Dashboard! All features are now unlocked.');
+        }
+
+        function resetDemo() {
+            checkCount = 0;
+            currentTransactionId = null;
+            if (statusCheckInterval) {
+                clearInterval(statusCheckInterval);
+            }
+            sessionStorage.clear();
+            initializeSampleData();
+            showPage('dealPage');
+            initializePage();
+        }
+
+        function setBalance(amount) {
+            sessionStorage.setItem('walletBalance', amount.toString());
+            initializePage();
+        }
+
+        // Initialize on load
+        window.addEventListener('DOMContentLoaded', initializePage);
+    </script>
+</body>
+</html>
